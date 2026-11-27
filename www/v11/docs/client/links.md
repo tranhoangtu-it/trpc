@@ -48,10 +48,11 @@ export type AppRouter = typeof appRouter;
 
 // @filename: client.ts
 // ---cut---
-import { createTRPCClient, httpBatchLink, loggerLink } from '@trpc/client';
+import { createTRPCClient, httpBatchLink, loggerLink, routerType } from '@trpc/client';
 import type { AppRouter } from './server';
 
-export const trpc = createTRPCClient<AppRouter>({
+export const trpc = createTRPCClient({
+  router: routerType<AppRouter>(),
   links: [
     loggerLink(),
     httpBatchLink({
@@ -151,10 +152,12 @@ import {
   httpSubscriptionLink,
   loggerLink,
   splitLink,
+  routerType,
 } from '@trpc/client';
 import type { AppRouter } from './server';
 
-export const trpc = createTRPCClient<AppRouter>({
+export const trpc = createTRPCClient({
+  router: routerType<AppRouter>(),
   links: [
     loggerLink(),
     splitLink({
@@ -216,7 +219,7 @@ await client.greeting.query(undefined, { context: { traceId: 123 } });
 - A link that declares nothing, such as `TRPCLink<AppRouter>`, may read any field, so calls can pass any `context`. Declare `{ context: {} }` for a link that reads none. When every link reads none, passing a field is an error.
 - Links that hand the operation to your code may read any field too: the HTTP links (`headers`, `eventSourceOptions`), `loggerLink` (`enabled`, `logger`), `retryLink` (`retry`) and `splitLink` (`condition`).
 - Links also declare the operation types they can't carry. With only `httpBatchLink`, `.subscribe()` can't be called.
-- With `createTRPCClient<AppRouter>()`, calls take any `context`, as before.
+- With the deprecated `createTRPCClient<AppRouter>()` form, calls take any `context`, as before.
 
 ## Common mistakes
 

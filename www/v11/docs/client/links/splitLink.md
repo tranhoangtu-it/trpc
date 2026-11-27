@@ -39,12 +39,14 @@ import {
   httpBatchLink,
   httpLink,
   splitLink,
+  routerType,
 } from '@trpc/client';
 import type { AppRouter } from './server';
 
 const url = `http://localhost:3000`;
 
-const client = createTRPCClient<AppRouter>({
+const client = createTRPCClient({
+  router: routerType<AppRouter>(),
   links: [
     splitLink({
       condition(op) {
@@ -76,9 +78,10 @@ export const appRouter = t.router({
 export type AppRouter = typeof appRouter;
 
 // @filename: client.ts
-import { createTRPCClient, httpBatchLink, splitLink, httpLink } from '@trpc/client';
+import { createTRPCClient, httpBatchLink, splitLink, httpLink, routerType } from '@trpc/client';
 import type { AppRouter } from './server';
-const proxy = createTRPCClient<AppRouter>({
+const proxy = createTRPCClient({
+  router: routerType<AppRouter>(),
   links: [
     splitLink({
       condition(op) { return Boolean(op.context.skipBatch); },
