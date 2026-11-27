@@ -111,9 +111,10 @@ export const appRouter = t.router({
 export type AppRouter = typeof appRouter;
 
 // @filename: trpc.ts
+import { routerType } from '@trpc/client';
 import { createTRPCContext } from '@trpc/tanstack-react-query';
 import type { AppRouter } from './server';
-export const { useTRPC } = createTRPCContext<AppRouter>();
+export const { useTRPC } = createTRPCContext({ router: routerType<AppRouter>() });
 
 // @filename: MyComponent.tsx
 // ---cut---
